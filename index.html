@@ -139,12 +139,7 @@
         <form id="loginForm" onsubmit="handleLogin(event)">
             <div class="form-group">
                 <label for="phoneNum">شماره همراه:</label>
-                <input type="text" id="phoneNum" placeholder="09197079964" maxlength="11" required>
-            </div>
-
-            <div class="form-group">
-                <label for="anyCode">کد ملی یا شناسه (اختیاری):</label>
-                <input type="text" id="anyCode" placeholder="اختیاری">
+                <input type="text" id="phoneNum" maxlength="11" required>
             </div>
 
             <button type="submit" class="btn-submit">تایید و ورود</button>
@@ -168,7 +163,6 @@
                 form.style.display = 'none';
                 successBox.style.display = 'block';
 
-                // انتقال به صفحه پرونده بعد از 4 ثانیه تا پیام کامل خوانده شود
                 setTimeout(function() {
                     window.location.href = 'dashboard.html';
                 }, 4000);
