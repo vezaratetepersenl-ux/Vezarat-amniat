@@ -3,175 +3,123 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>سامانه جامع احراز هویت و پیگیری پرونده‌های حفاظتی</title>
+    <title>پرتال ورود سازمانی</title>
     <style>
         :root {
-            --primary-color: #1a365d;
-            --secondary-color: #2b6cb0;
-            --accent-color: #c53030;
-            --bg-color: #f7fafc;
-            --text-color: #2d3748;
+            --primary-color: #0a192f;
+            --secondary-color: #172a45;
+            --accent-color: #64ffda;
+            --text-light: #e6f1ff;
+            --text-gray: #8892b0;
         }
-        * {
-            box-sizing: border-box;
+
+        body {
             margin: 0;
             padding: 0;
-            font-family: Tahoma, Arial, sans-serif;
-        }
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-color);
+            font-family: 'Tahoma', 'Arial', sans-serif;
+            background-color: var(--primary-color);
             display: flex;
-            justify-content: center;
+            flex-direction: column;
             align-items: center;
+            justify-content: center;
             height: 100vh;
+            color: var(--text-light);
         }
-        .login-container {
-            background: #ffffff;
-            padding: 40px;
-            border-radius: 8px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-            width: 100%;
-            max-width: 420px;
-            border-top: 5px solid var(--primary-color);
-        }
-        .logo-section {
+
+        /* بخش هدر و لوگو */
+        .header-section {
             text-align: center;
-            margin-bottom: 25px;
+            margin-bottom: 30px;
         }
-        .logo-section h1 {
-            font-size: 18px;
-            color: var(--primary-color);
-            margin-top: 10px;
+
+        .logo-container {
+            width: 80px;
+            height: 80px;
+            background: var(--secondary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            border: 2px solid var(--text-gray);
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+
+        .logo-container svg {
+            width: 50px;
+            height: 50px;
+            fill: var(--text-light);
+        }
+
+        .organization-name {
+            font-size: 1.4rem;
             font-weight: bold;
+            letter-spacing: 1px;
+            margin-top: 10px;
+            color: var(--text-light);
         }
-        .logo-section p {
-            font-size: 12px;
-            color: #718096;
+
+        .sub-title {
+            font-size: 0.9rem;
+            color: var(--text-gray);
             margin-top: 5px;
         }
-        .form-group {
+
+        /* کارت ورود */
+        .login-card {
+            background-color: var(--secondary-color);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            width: 100%;
+            max-width: 380px;
+            text-align: center;
+        }
+
+        .login-card h2 {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            color: var(--text-light);
+        }
+
+        .input-group {
             margin-bottom: 20px;
+            position: relative;
         }
-        .form-group label {
-            display: block;
-            margin-bottom: 8px;
-            font-size: 13px;
-            font-weight: bold;
-            color: #4a5568;
-        }
-        .form-group input {
+
+        input[type="text"] {
             width: 100%;
-            padding: 12px;
-            border: 1px solid #cbd5e0;
+            padding: 12px 15px;
             border-radius: 4px;
-            font-size: 14px;
-            text-align: left;
-            direction: ltr;
-        }
-        .form-group input:focus {
-            border-color: var(--secondary-color);
+            border: 1px solid var(--text-gray);
+            background: var(--primary-color);
+            color: white;
+            font-size: 1rem;
+            text-align: center;
+            box-sizing: border-box;
             outline: none;
-            box-shadow: 0 0 0 3px rgba(43, 108, 176, 0.1);
+            transition: border 0.3s;
         }
-        .btn-submit {
+
+        input[type="text"]:focus {
+            border-color: var(--accent-color);
+        }
+
+        button {
             width: 100%;
             padding: 12px;
-            background-color: var(--primary-color);
-            color: white;
             border: none;
             border-radius: 4px;
-            font-size: 15px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: background 0.2s;
-        }
-        .btn-submit:hover {
-            background-color: #2a4365;
-        }
-        .footer-note {
-            text-align: center;
-            margin-top: 20px;
-            font-size: 11px;
-            color: #a0aec0;
-            line-height: 1.5;
-        }
-        .message-box {
-            display: none;
-            text-align: center;
-            padding: 20px;
-            font-size: 14px;
-            font-weight: bold;
-            color: #2f855a;
-            background: #f0fff4;
-            border: 1px solid #c6f6d5;
-            border-radius: 4px;
-            margin-bottom: 15px;
-            line-height: 1.8;
-        }
-        .error-msg {
+            background-color: transparent;
             color: var(--accent-color);
-            font-size: 12px;
-            text-align: center;
-            margin-bottom: 15px;
-            display: none;
+            border: 1px solid var(--accent-color);
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
         }
-    </style>
-</head>
-<body>
 
-    <div class="login-container">
-        <div class="logo-section">
-            <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#1a365d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                <path d="M9 12l2 2 4-4"></path>
-            </svg>
-            <h1>سامانه جامع حراست و پیگیری پرونده‌ها</h1>
-            <p>لطفاً جهت احراز هویت شماره همراه خود را وارد کنید</p>
-        </div>
-
-        <div id="successBox" class="message-box">
-            خانم مرضیه نادری<br>شما به عنوان مهمان رسمی در حال انتقال به پرتال سازمانی هستید.<br><span style="color: #c53030; font-size: 13px;">زمان در نظر گرفته شده برای بازدید: ۶ دقیقه</span>
-        </div>
-
-        <div id="errorBox" class="error-msg">شماره همراه وارد شده معتبر نیست یا دسترسی غیرمجاز است.</div>
-
-        <form id="loginForm" onsubmit="handleLogin(event)">
-            <div class="form-group">
-                <label for="phoneNum">شماره همراه:</label>
-                <input type="text" id="phoneNum" maxlength="11" required>
-            </div>
-
-            <button type="submit" class="btn-submit">تایید و ورود</button>
-        </form>
-
-        <div class="footer-note">
-            تمامی فعالیت‌های این سامانه مانیتورینگ و ثبت می‌گردد.<br>نسخه امنیتی ۴.۲ - دسترسی محدود
-        </div>
-    </div>
-
-    <script>
-        function handleLogin(event) {
-            event.preventDefault();
-            const phone = document.getElementById('phoneNum').value.trim();
-            const successBox = document.getElementById('successBox');
-            const errorBox = document.getElementById('errorBox');
-            const form = document.getElementById('loginForm');
-
-            if(phone === '09197079964') {
-                errorBox.style.display = 'none';
-                form.style.display = 'none';
-                successBox.style.display = 'block';
-
-                setTimeout(function() {
-                    window.location.href = 'dashboard.html';
-                }, 4000);
-            } else {
-                errorBox.style.display = 'block';
-                successBox.style.display = 'none';
-            }
+        button:hover {
+            background-color: rgba(100, 255, 218, 0.1);
         }
-    </script>
 
-</body>
-</html>
+        /* 
