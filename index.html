@@ -1201,6 +1201,43 @@ $("sendMessage").onclick = () => {
   });
 })();
 </script>
+ا<!-- پنجره پاپ‌آپ اطلاعات -->
+<div class="overlay" id="infoOverlay" onclick="closeInfo(event)">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <h3>▤ مشخصات فردی و سازمانی</h3>
+    
+    <div class="info-item">
+      <span class="label">نام و نام خانوادگی</span>
+      <span class="value">مرضیه نادری</span>
+    </div>
+    <div class="info-item">
+      <span class="label">شناسه پرسنلی</span>
+      <span class="value">SP-9982-X</span>
+    </div>
+    <div class="info-item">
+      <span class="label">حوزه فعالیت</span>
+      <span class="value">نیروی ویژه طراحی و مهندسی قطعات الکترونیکی</span>
+    </div>
+    <div class="info-item">
+      <span class="label">تاریخ شروع همکاری</span>
+      <span class="value">۱۴۰۲/۰۵/۱۲</span>
+    </div>
+    <div class="info-item">
+      <span class="label">سطح دسترسی</span>
+      <span class="value">محرمانه فوق‌العاده (سطح ۳)</span>
+    </div>
+    <div class="info-item">
+      <span class="label">وضعیت</span>
+      <span class="value">تحت نظارت / فعال</span>
+    </div>
+    <div class="info-item">
+      <span class="label">مرجع صادرکننده</span>
+      <span class="value">قرارگاه مرکزی امنیت سایبری</span>
+    </div>
 
+    <button class="close-btn" onclick="closeInfo()">بستن اطلاعات</button>
+  </div>
+</div>
+ 
 </body>
 </html>
