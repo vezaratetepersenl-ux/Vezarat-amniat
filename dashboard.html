@@ -643,6 +643,13 @@ main {
       <button type="button" id="gateMobileBtn">ادامه</button>
     </section>
 
+    <section class="gate-step" id="gateGuestIdStep">
+      <label for="gateGuestId">کد ملی مهمان</label>
+      <input id="gateGuestId" type="text" inputmode="numeric" maxlength="20" autocomplete="off" placeholder="شناسه آزمایشی مهمان را وارد کنید">
+      <p class="gate-sub">برای حفظ حریم خصوصی، کد ملی واقعی وارد نکنید؛ یک شناسه آزمایشی دلخواه کافی است.</p>
+      <button type="button" id="gateGuestIdBtn">ادامه</button>
+    </section>
+
     <section class="gate-step" id="gateWelcomeStep">
       <div class="gate-welcome">مرضیه نادری، شما به‌عنوان مهمان در حال انتقال به سایت هستید.</div>
       <p class="gate-sub">زمان بازدید نمایشی: ۶ دقیقه</p>
@@ -1160,6 +1167,14 @@ $("sendMessage").onclick = () => {
     const phone = byId('gateMobile').value.trim();
     if (phone !== '09197079964') {
       byId('gateError').textContent = 'شماره واردشده با شماره مجاز این نمونه مطابقت ندارد.';
+      return;
+    }
+    showStep('gateGuestIdStep');
+  });
+  byId('gateGuestIdBtn').addEventListener('click', () => {
+    const guestId = byId('gateGuestId').value.trim();
+    if (!guestId) {
+      byId('gateError').textContent = 'لطفاً شناسه مهمان را وارد کنید.';
       return;
     }
     showStep('gateWelcomeStep');
