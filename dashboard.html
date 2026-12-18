@@ -1,5 +1,5 @@
 
-<!DOCTYPE htmldashboard.html>
+<!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
@@ -601,12 +601,64 @@ main {
   padding:16px;
  }
 }
+
+/* مراحل ورود نمایشی */
+.gate-wrap{width:min(520px,calc(100% - 24px));margin:28px auto;padding:0 0 24px}
+.gate-card{background:linear-gradient(145deg,#142239,#101b2d);border:1px solid #344b69;border-radius:18px;padding:24px;box-shadow:0 18px 48px #0005;margin-bottom:16px}
+.gate-card h1,.gate-card h2{margin:8px 0 14px;color:#edf3fb}
+.gate-card p{color:#aab8ca;line-height:2;font-size:13px}
+.gate-card label{display:block;color:#aab8ca;font-size:13px;margin:14px 0 7px}
+.gate-card input{width:100%;padding:13px;border-radius:10px;border:1px solid #354b68;background:#0a1525;color:#fff;font:inherit}
+.gate-btn{width:100%;border:0;border-radius:10px;padding:13px;margin-top:16px;background:linear-gradient(135deg,#3679d8,#2758a6);color:#fff;font:inherit;font-weight:800}
+.gate-error{color:#ff9292;font-size:12px;min-height:20px;margin-top:10px}
+.gate-timer{direction:ltr;text-align:center;color:#efc575;font-size:42px;font-weight:900;margin:18px}
+.gate-note{font-size:11px!important;color:#8294ac!important;margin-top:14px}
+
 </style>
 </head>
 
 <body>
 
-<div class="app">
+
+<div class="gate-wrap" id="entryFlow">
+  <div class="gate-card" style="text-align:center;border-top:4px solid #e5ad4c">
+    <span class="sim">سامانه مستقل · نسخه نمایشی</span>
+    <h1>پرتال تخصصی اطلاعات</h1>
+    <p>محیط آزمایشی مدیریت پرونده و مکاتبات</p>
+  </div>
+
+  <section class="gate-card" id="gateLogin">
+    <h2>ورود به سامانه</h2>
+    <p>برای ورود نمایشی، شماره همراه تعیین‌شده را وارد کنید. شناسه زیر اختیاری است؛ لطفاً کد ملی واقعی وارد نکنید.</p>
+    <label for="demoIdentity">شناسه نمایشی (اختیاری)</label>
+    <input id="demoIdentity" autocomplete="off" placeholder="شناسه دلخواه">
+    <label for="demoPhone">شماره تلفن همراه</label>
+    <input id="demoPhone" inputmode="numeric" maxlength="11" autocomplete="off" placeholder="09197079964">
+    <button class="gate-btn" id="gateLoginBtn">ادامه</button>
+    <div class="gate-error" id="gateLoginError"></div>
+  </section>
+
+  <section class="gate-card hidden" id="gateWelcome">
+    <span class="sim">خوش‌آمدگویی</span>
+    <h2>مرضیه نادری</h2>
+    <p>شما به‌عنوان مهمان در حال انتقال به محیط نمایشی هستید.</p>
+    <p>وضعیت دسترسی: مهمان<br>وضعیت محیط: آماده<br>زمان پیشنهادی بازدید: ۶ دقیقه</p>
+    <div class="gate-timer" id="gateTimer">06:00</div>
+    <button class="gate-btn" id="gateContinue">ادامه</button>
+    <p class="gate-note">این شمارش‌گر صرفاً نمایشی است و پس از پایان آن دسترسی به‌طور خودکار تغییر نمی‌کند.</p>
+  </section>
+
+  <section class="gate-card hidden" id="gatePersonnel">
+    <h2>تأیید کد دسترسی نمایشی</h2>
+    <p>برای ورود به داشبورد نمونه، کد چهاررقمی را وارد کنید.</p>
+    <label for="demoPersonnel">کد دسترسی</label>
+    <input id="demoPersonnel" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="کد چهاررقمی">
+    <button class="gate-btn" id="gatePersonnelBtn">تأیید و ورود به داشبورد</button>
+    <div class="gate-error" id="gatePersonnelError"></div>
+  </section>
+</div>
+
+<div class="app" id="mainDashboard" style="display:none">
 
 <header class="top">
 
@@ -617,14 +669,14 @@ main {
    پنل مدیریت اطلاعات و مکاتبات اداری
 
    <div style="font-size:10px;color:#8294aa;font-weight:500">
-    درگاه متصل به سامانه سازمان امنیت و اطلاعات
+    محیط مستقل و نمایشی؛ فاقد وابستگی سازمانی
    </div>
   </div>
  </div>
 
  <div class="topmeta">
   <span><i class="statusdot"></i>وضعیت سامانه: فعال</span>
-  <span class="sim">محرمانه</span>
+  <span class="sim">نسخه نمایشی</span>
  </div>
 
 </header>
@@ -732,7 +784,7 @@ main {
 
     <div class="detail">
      <label>نام و نام خانوادگی</label>
-     <strong>زندانی تحت بازداشت (ع.ع.س)</strong>
+     <strong>کاربر نمونه</strong>
     </div>
 
     <div class="detail">
@@ -742,24 +794,24 @@ main {
 
     <div class="detail">
      <label>یگان خدمتی</label>
-     <strong>نیروی ویژه طراحی و مهندسی قطعات الکترونیکی</strong>
+     <strong>واحد نمونه</strong>
     </div>
 
     <div class="detail">
      <label>وضعیت فعلی</label>
      <strong>
-      <span class="badge amber">بازداشت موقت انفرادی</span>
+      <span class="badge amber">در انتظار بررسی</span>
      </strong>
     </div>
 
     <div class="detail">
      <label>محل نگهداری</label>
-     <strong>سلول انفرادی (اتاق خواب تحت‌نظر)</strong>
+     <strong>ثبت نشده</strong>
     </div>
 
     <div class="detail">
      <label>ندامتگاه محل محکومیت</label>
-     <strong>همدان</strong>
+     <strong>ثبت نشده</strong>
     </div>
 
    </div>
@@ -771,7 +823,7 @@ main {
  <section class="panel">
 
   <div class="paneltitle">
-   <h2>⚠　گزارش خلاصه تخلفات</h2>
+   <h2>▤　یادداشت پرونده نمونه</h2>
    <span>بخش ۰۲ / گزارش ثبت‌شده</span>
   </div>
 
@@ -843,7 +895,7 @@ main {
 
 
  <div class="disclaimer">
-این سامانه با هدف سامان‌دهی، ثبت و نمایش اطلاعات و مستندات اداری و حقوقی طراحی شده است.
+این یک نمونه مستقل برای نمایش رابط کاربری مدیریت پرونده است و به هیچ نهاد دولتی یا امنیتی وابستگی ندارد.
 محتوا و داده‌های مندرج در این محیط، تابع مستندات و اطلاعات ثبت‌شده بوده و اعتبار هر مورد منوط به احراز اصالت و تأیید مرجع ذی‌صلاح است.
   </div>
  </div>
@@ -948,6 +1000,56 @@ main {
 
 
 <script>
+
+// جریان ورود محلی و نمایشی؛ هیچ داده‌ای به سرور ارسال نمی‌شود.
+(function(){
+  const byId = id => document.getElementById(id);
+  const screens = ["gateLogin","gateWelcome","gatePersonnel"];
+  let timerHandle = null;
+  function showGate(id){
+    screens.forEach(x => byId(x).classList.toggle("hidden", x !== id));
+  }
+  byId("gateLoginBtn").addEventListener("click", function(){
+    const phone = byId("demoPhone").value.trim();
+    if(phone !== "09197079964"){
+      byId("gateLoginError").textContent = "شماره واردشده با شماره مجاز این نمونه مطابقت ندارد.";
+      return;
+    }
+    byId("gateLoginError").textContent = "";
+    showGate("gateWelcome");
+    startDemoTimer();
+  });
+  function startDemoTimer(){
+    clearInterval(timerHandle);
+    let remaining = 360;
+    const paint = () => {
+      const m = Math.floor(remaining / 60);
+      const s = remaining % 60;
+      byId("gateTimer").textContent = String(m).padStart(2,"0") + ":" + String(s).padStart(2,"0");
+    };
+    paint();
+    timerHandle = setInterval(() => {
+      if(remaining > 0) remaining--;
+      paint();
+      if(remaining <= 0) clearInterval(timerHandle);
+    }, 1000);
+  }
+  byId("gateContinue").addEventListener("click", function(){
+    clearInterval(timerHandle);
+    showGate("gatePersonnel");
+  });
+  byId("gatePersonnelBtn").addEventListener("click", function(){
+    if(byId("demoPersonnel").value.trim() !== "1111"){
+      byId("gatePersonnelError").textContent = "کد واردشده صحیح نیست.";
+      return;
+    }
+    byId("gatePersonnelError").textContent = "";
+    byId("entryFlow").classList.add("hidden");
+    byId("mainDashboard").style.display = "block";
+    window.scrollTo({top:0,behavior:"smooth"});
+  });
+})();
+
 
 const allowed = [
  "09197079964",
