@@ -523,6 +523,36 @@ main {
  margin-bottom:4px;
 }
 
+
+#infoOverlay { z-index:20; }
+#infoOverlay .modal-box {
+  width:min(590px,100%); max-height:90vh; overflow:auto;
+  background:#111e32; border:1px solid #38506e; border-radius:18px;
+  padding:23px; box-shadow:0 25px 80px #0009;
+}
+#infoOverlay h3 {
+  margin:0 0 16px; padding-bottom:13px;
+  border-bottom:1px solid var(--line); font-size:18px;
+}
+#infoOverlay .demo-note {
+  margin:0 0 15px; padding:9px 12px;
+  border:1px solid #6b5630; border-radius:8px;
+  background:#342a19; color:#e8c47e; font-size:11px; line-height:1.8;
+}
+#infoOverlay .info-item {
+  display:flex; justify-content:space-between; gap:18px;
+  padding:12px 0; border-bottom:1px solid #263750;
+  font-size:13px; line-height:1.9;
+}
+#infoOverlay .info-item .label { color:#91a1b7; flex:0 0 38%; }
+#infoOverlay .info-item .value { color:#edf3fb; text-align:left; overflow-wrap:anywhere; }
+#infoOverlay .close-btn {
+  margin-top:18px; border:1px solid #344b69; border-radius:10px;
+  padding:11px 18px; background:#1b2c44; color:#d4dfed;
+  font:inherit; font-weight:800; cursor:pointer;
+}
+.nav:focus-visible { outline:2px solid var(--cyan); outline-offset:2px; }
+
 @media(max-width:800px) {
  .layout {
   grid-template-columns:1fr;
@@ -706,10 +736,10 @@ main {
   نمای کلی پرونده
  </div>
 
- <div class="nav">
+ <button class="nav" id="personalInfoNav" type="button" aria-haspopup="dialog" aria-controls="infoOverlay">
   <span class="ico">▤</span>
   مشخصات فردی
- </div>
+ </button>
 
  <div class="nav">
   <span class="ico">◉</span>
@@ -1202,6 +1232,7 @@ $("sendMessage").onclick = () => {
 <div class="overlay" id="infoOverlay" onclick="closeInfo(event)">
   <div class="modal-box" onclick="event.stopPropagation()">
     <h3>▤ مشخصات فردی و سازمانی</h3>
+    <p class="demo-note">این صفحه صرفاً نمونه نمایشی است؛ اطلاعات زیر ساختگی‌اند و سند یا سابقه سازمانی معتبر محسوب نمی‌شوند.</p>
     
     <div class="info-item">
       <span class="label">نام و نام خانوادگی</span>
@@ -1236,5 +1267,28 @@ $("sendMessage").onclick = () => {
   </div>
 </div>
  
+
+<script>
+(() => {
+  const panel = document.getElementById('infoOverlay');
+  const trigger = document.getElementById('personalInfoNav');
+
+  window.closeInfo = function(event) {
+    if (event && event.target !== panel) return;
+    panel.classList.remove('show');
+    trigger && trigger.focus();
+  };
+
+  trigger && trigger.addEventListener('click', () => panel.classList.add('show'));
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && panel.classList.contains('show')) {
+      panel.classList.remove('show');
+      trigger && trigger.focus();
+    }
+  });
+})();
+</script>
+
 </body>
 </html>
